@@ -75,6 +75,22 @@ test.describe('Event tabs', () => {
     await expectScreen(page, 'event-list');
   });
 
+  test('[issue#2] speakers tab -> speaker details -> close button -> header back returns to event list', async ({ page }) => {
+    await nav.openApp(page);
+    await nav.openEvent(page);
+    await expectScreen(page, 'schedule');
+    await nav.clickTab(page, 'speakers');
+    await expectScreen(page, 'speakers');
+    await nav.openSpeaker(page, 0);
+    await expectScreen(page, 'speaker-details');
+    await nav.closeSpeaker(page);
+    await expectScreen(page, 'speakers');
+    await nav.headerBack(page);
+    await expectScreen(page, 'event-list');
+    await nav.openEvent(page);
+    await expectScreen(page, 'schedule');
+  });
+
   test('[issue#1] header back after having used browser back across tabs returns to event list', async ({ page }) => {
     await nav.openApp(page);
     await nav.openEvent(page);
