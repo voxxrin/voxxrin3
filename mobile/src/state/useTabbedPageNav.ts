@@ -189,20 +189,8 @@ export function useTabbedPageNav() {
 
                     await exitTabbedContextOrNavigateTo(ionRouter, event.detail.url, event.detail.routerDirection, event.detail.onEventCaught);
 
-                    perComponentPathCallbacks.pop();
-                    if(perComponentPathCallbacks.length) {
-                      window.trackTabbedPageNavigationEvent({
-                        type: 'otherNavCallbackDelegation', params: { perComponentPathCallbacksSize: perComponentPathCallbacks.length }
-                      })
-
-                      const nextCallback = perComponentPathCallbacks[perComponentPathCallbacks.length-1];
-                      await new Promise(async (resolve) => {
-                        await nextCallback.tabExitOrNavigateCallback(event);
-                        setTimeout(() => resolve(null), 0);
-                      });
-                    } else {
-                      PER_COMPONENT_PATH_CALLBACKS.delete(currentComponentInstancePath);
-                    }
+                    // Note: no delegation to other (duplicated) instances' callbacks here: exiting tabbed context
+                    // is done in a single history move, re-triggering it would go back too far in history
                 } else {
                     throw new Error(`Unexpected event type ${event.type} in tabbed-page-navigation callback registration !`)
                 }
