@@ -1,6 +1,5 @@
 import { test } from '@playwright/test';
 import { EVENT_ID, expectScreen, nav, TALK_WITHOUT_DETAILS } from '../support/navigation';
-import { knownIssue } from '../support/known-issues';
 
 test.describe('Event list <-> event schedule', () => {
   test('list -> schedule -> talk (close button) -> schedule -> header back -> list, then re-enter event', async ({ page }) => {
@@ -150,7 +149,6 @@ test.describe('Sub pages', () => {
   });
 
   test('[issue#4] talk without detailed talk document still offers a way to close the page', async ({ page }) => {
-    knownIssue(['chromium', 'firefox', 'webkit'], 'issue#4: talk details page is fully blank (no close button) when talk document is missing');
     await nav.openApp(page);
     await nav.openEvent(page);
     await expectScreen(page, 'schedule');

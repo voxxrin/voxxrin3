@@ -83,6 +83,18 @@
         </ion-list>
       </div>
     </ion-content>
+    <!-- Fallback when talk details are not (yet) available: always keep a way to leave the page -->
+    <ion-content v-else>
+      <ion-header class="stickyHeader">
+        <ion-toolbar>
+          <ion-button class="stickyHeader-close" shape="round" slot="start" size="small" fill="outline" @click="closeAndNavigateBack()"
+              :aria-label="LL.Close_talk_details()" data-testid="close-talk-details">
+            <ion-icon src="/assets/icons/solid/close.svg"></ion-icon>
+          </ion-button>
+          <ion-title class="stickyHeader-title" slot="start" >{{ LL.Talk_details() }}</ion-title>
+        </ion-toolbar>
+      </ion-header>
+    </ion-content>
   </ion-page>
 </template>
 
