@@ -136,7 +136,6 @@ test.describe('Event tabs', () => {
 
 test.describe('Sub pages', () => {
   test('[issue#3] clicking a talk from speaker details opens talk details, closing it gets back to speaker details', async ({ page }) => {
-    knownIssue(['chromium', 'firefox', 'webkit'], 'issue#3: talk-clicked emitted by SpeakerDetailsPage talk cards is not handled');
     await nav.openApp(page);
     await nav.openEvent(page);
     await nav.clickTab(page, 'speakers');

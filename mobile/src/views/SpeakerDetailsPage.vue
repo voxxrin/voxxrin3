@@ -52,7 +52,7 @@
                              :talk="{ ...talk, speakers: [speaker, ...talk.otherSpeakers] }"
                              :room-id="talk.allocation?.room?.id" :talk-stats="talkStatsRefByTalkId.get(talk.id.value)"
                              :talk-notes="userEventTalkNotesRef.get(talk.id.value)"
-                             @talk-clicked="(clickedTalk) => $emit('talk-clicked', clickedTalk)"
+                             @talk-clicked="(clickedTalk) => openTalkDetails(clickedTalk)"
                              :is-highlighted="(talk, talkNotes) => talkNotes.isFavorite" :conf-descriptor="confDescriptor">
                 <template #upper-right>
                   <talk-room v-if="talk.allocation" :room="talk.allocation.room" :conf-descriptor="confDescriptor" />
@@ -113,6 +113,10 @@ const LOGGER = Logger.named("SpeakerDetailsPage");
 const ionRouter = useIonRouter();
 function closeAndNavigateBack() {
   goBackOrNavigateTo(ionRouter, `${getResolvedEventRootPathFromSpacedEventIdRef(spacedEventIdRef)}/speakers`, 0 /* talk details page is always opened through popups */)
+}
+function openTalkDetails(talk: { id: { value: string } }) {
+  // Speaker details page is not a tabbed page: a plain ionic navigation is enough here
+  ionRouter.navigate(`${getResolvedEventRootPathFromSpacedEventIdRef(spacedEventIdRef)}/talks/${talk.id.value}/details`, 'forward', 'push');
 }
 
 const route = useRoute();
