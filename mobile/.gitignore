@@ -33,3 +33,7 @@ npm-debug.log*
 /platforms
 /plugins
 /www
+
+# Playwright e2e
+tests/e2e/.results
+tests/e2e/.report
