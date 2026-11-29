@@ -36,7 +36,7 @@ export type TabbedPageNavigationEvent =
   | { type: 'nav-callback:no-op', params: { reason: string } }
   | { type: 'tab-exit-or-navigate-callback:no-op', params: { reason: string } }
   | { type: 'ionRouter:navigate', params: { url: string, routerDirection: RouteDirection, routerAction: RouteAction } }
-  | { type: 'goBackOrNavigateTo', params: { url: string, routerDirection: RouteDirection|undefined, routerGoBacks: number, startingHistoryPosition: number, historyPosition: number } }
+  | { type: 'exitTabbedContextOrNavigateTo', params: { url: string, routerDirection: RouteDirection|undefined, startingHistoryPosition: number, historyPosition: number } }
   | { type: 'otherNavCallbackDelegation', params: { perComponentPathCallbacksSize: number } }
 
 declare global {

@@ -5,7 +5,7 @@ import {
     createTypedCustomEventClass,
     TypedCustomEventData,
 } from "@/models/utils";
-import {goBackOrNavigateTo} from "@/router";
+import {exitTabbedContextOrNavigateTo} from "@/router";
 import {getCurrentComponentInstancePath} from "@/views/vue-utils";
 import {match, P} from "ts-pattern";
 
@@ -180,16 +180,14 @@ export function useTabbedPageNav() {
                 }
 
                 if(isTabExitOrNavigateEvent(event)) {
-                    const routerGoBacks = startingHistoryPosition - history.state.position;
-
                     window.trackTabbedPageNavigationEvent({
-                      type: 'goBackOrNavigateTo', params: {
-                        url: event.detail.url, routerGoBacks, startingHistoryPosition,
+                      type: 'exitTabbedContextOrNavigateTo', params: {
+                        url: event.detail.url, startingHistoryPosition,
                         historyPosition: history.state.position, routerDirection: event.detail.routerDirection
                       }
                     })
 
-                    await goBackOrNavigateTo(ionRouter, event.detail.url, routerGoBacks, event.detail.routerDirection, event.detail.onEventCaught);
+                    await exitTabbedContextOrNavigateTo(ionRouter, event.detail.url, event.detail.routerDirection, event.detail.onEventCaught);
 
                     perComponentPathCallbacks.pop();
                     if(perComponentPathCallbacks.length) {

@@ -60,7 +60,6 @@ test.describe('Event tabs', () => {
   });
 
   test('[issue#1] speakers tab -> speaker details (close button / browser back) -> speakers tab -> header back', async ({ page }) => {
-    knownIssue(['chromium', 'firefox', 'webkit'], 'issue#1: header back after a browser back from speaker details (leaves app on chromium, stacked pages on firefox)');
     await nav.openApp(page);
     await nav.openEvent(page);
     await nav.clickTab(page, 'speakers');
@@ -78,7 +77,6 @@ test.describe('Event tabs', () => {
   });
 
   test('[issue#1] header back after having used browser back across tabs returns to event list', async ({ page }) => {
-    knownIssue(['chromium', 'firefox', 'webkit'], 'issue#1: header back miscomputes history offset after browser back (leaves app on chromium/webkit, stacked pages on firefox)');
     await nav.openApp(page);
     await nav.openEvent(page);
     await nav.clickTab(page, 'speakers');
@@ -113,7 +111,6 @@ test.describe('Event tabs', () => {
   });
 
   test('[issue#2] speaker details + browser back + tab switches + talk details never stack event pages', async ({ page }) => {
-    knownIssue(['chromium', 'firefox', 'webkit'], 'issue#2: a second event tabbed page gets stacked (2 visible ion-tab-bar)');
     await nav.openApp(page);
     await nav.openEvent(page);
     await nav.clickTab(page, 'speakers');
@@ -213,7 +210,6 @@ test.describe('Deep links & reloads', () => {
   });
 
   test('[issue#6] reload on a tab, switch tab, then header back goes to event list', async ({ page }) => {
-    knownIssue(['webkit'], 'issue#6: after a reload on a tab + tab switch, header back leaves event page stacked on top of event list (webkit only)');
     await nav.openApp(page);
     await nav.openEvent(page);
     await nav.clickTab(page, 'speakers');
