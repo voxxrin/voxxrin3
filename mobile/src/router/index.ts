@@ -147,7 +147,10 @@ export async function exitTabbedContextOrNavigateTo(ionRouter: UseIonRouterResul
   const entry = tabbedContextRoot ? readTabbedContextEntries()[tabbedContextRoot] : undefined;
   const position: number|undefined = history.state?.position;
 
-  if(entry && entry.hasPreviousEntry && typeof position === 'number' && entry.position <= position) {
+  const stepsBack = entry && typeof position === 'number' ? position - entry.position + 1 : undefined;
+  // ionRouter.canGoBack() check: after a page reload, ionic doesn't know history entries preceding the reloaded one
+  // and would mess up its views stack when going back to them => using fallback navigation in that case
+  if(entry && entry.hasPreviousEntry && typeof position === 'number' && stepsBack !== undefined && stepsBack >= 1 && ionRouter.canGoBack(stepsBack)) {
     // Going through ionic's goBack() (instead of a raw router.go()) so that the tabbed page gets
     // removed (not only hidden): otherwise, re-entering the tabbed context later would re-use it, displaying its
     // last visited tab whatever the url is

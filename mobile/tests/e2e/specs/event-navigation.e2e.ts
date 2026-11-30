@@ -234,6 +234,29 @@ test.describe('Deep links & reloads', () => {
     await nav.clickTab(page, 'schedule');
     await expectScreen(page, 'schedule');
     await nav.headerBack(page);
+    await expectStableScreen(page, 'event-list');
+    // Re-entering the event after the reload: ionic doesn't know history entries preceding the reload
+    await nav.openEvent(page);
+    await expectStableScreen(page, 'schedule');
+    await nav.clickTab(page, 'speakers');
+    await expectScreen(page, 'speakers');
+    await nav.headerBack(page);
+    await expectStableScreen(page, 'event-list');
+  });
+
+  test('reload on event list, then enter event, switch tab and header back goes to event list', async ({ page }) => {
+    await nav.openApp(page);
+    await nav.openEvent(page);
+    await expectStableScreen(page, 'schedule');
+    await nav.headerBack(page);
+    await expectStableScreen(page, 'event-list');
+    await page.reload();
     await expectScreen(page, 'event-list');
+    await nav.openEvent(page);
+    await expectStableScreen(page, 'schedule');
+    await nav.clickTab(page, 'speakers');
+    await expectScreen(page, 'speakers');
+    await nav.headerBack(page);
+    await expectStableScreen(page, 'event-list');
   });
 });
