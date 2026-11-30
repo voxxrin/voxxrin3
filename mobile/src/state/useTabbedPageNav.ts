@@ -1,11 +1,11 @@
-import {onMounted, onUnmounted, getCurrentInstance} from "vue";
+import {onMounted, onUnmounted, getCurrentInstance, inject} from "vue";
 import {RouteAction, RouteDirection} from "@ionic/vue-router/dist/types/types";
 import {useIonRouter} from "@ionic/vue";
 import {
     createTypedCustomEventClass,
     TypedCustomEventData,
 } from "@/models/utils";
-import {exitTabbedContextOrNavigateTo} from "@/router";
+import {exitTabbedContextOrNavigateTo, IonicNavManager} from "@/router";
 import {getCurrentComponentInstancePath} from "@/views/vue-utils";
 import {match, P} from "ts-pattern";
 
@@ -110,6 +110,7 @@ export function useTabbedPageNav() {
             const { path: currentComponentInstancePath } = getCurrentComponentInstancePath()
 
             const ionRouter = useIonRouter();
+            const navManager = inject<IonicNavManager>("navManager")!;
             const startingHistoryPosition = history.state.position;
 
             window.trackTabbedPageNavigationEvent({
@@ -187,7 +188,7 @@ export function useTabbedPageNav() {
                       }
                     })
 
-                    await exitTabbedContextOrNavigateTo(ionRouter, event.detail.url, event.detail.routerDirection, event.detail.onEventCaught);
+                    await exitTabbedContextOrNavigateTo(ionRouter, navManager, event.detail.url, event.detail.routerDirection, event.detail.onEventCaught);
 
                     // Note: no delegation to other (duplicated) instances' callbacks here: exiting tabbed context
                     // is done in a single history move, re-triggering it would go back too far in history

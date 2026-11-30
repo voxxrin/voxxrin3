@@ -132,7 +132,12 @@ export default router
  * Exits current tabbed context, either by going back in history to the entry which was preceding the tabbed context
  * (when known), or by replacing current history entry with fallbackUrl
  */
-export async function exitTabbedContextOrNavigateTo(ionRouter: UseIonRouterResult, fallbackUrl: string, routeDirection: RouteDirection = 'back', onEventCaught: (() => Promise<void>)|undefined = undefined) {
+export type IonicNavManager = {
+  // Patched (see patches/@ionic+vue-router+*.patch) to accept a delta
+  goBack: (routerAnimation: unknown, delta?: number) => void
+}
+
+export async function exitTabbedContextOrNavigateTo(ionRouter: UseIonRouterResult, navManager: IonicNavManager, fallbackUrl: string, routeDirection: RouteDirection = 'back', onEventCaught: (() => Promise<void>)|undefined = undefined) {
   if(onEventCaught) {
     await onEventCaught();
   }
@@ -143,7 +148,10 @@ export async function exitTabbedContextOrNavigateTo(ionRouter: UseIonRouterResul
   const position: number|undefined = history.state?.position;
 
   if(entry && entry.hasPreviousEntry && typeof position === 'number' && entry.position <= position) {
-    router.go(entry.position - 1 - position);
+    // Going through ionic's goBack() (instead of a raw router.go()) so that the tabbed page gets
+    // removed (not only hidden): otherwise, re-entering the tabbed context later would re-use it, displaying its
+    // last visited tab whatever the url is
+    navManager.goBack(undefined, entry.position - 1 - position);
   } else {
     ionRouter.navigate(fallbackUrl, routeDirection, "replace");
   }
