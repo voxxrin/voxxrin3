@@ -53,7 +53,12 @@ export async function visibleScreens(page: Page): Promise<{ url: string, screens
     if ([...document.querySelectorAll('[data-testid=close-speaker-details]')].some(vis)) screens.push('speaker-details');
     if ([...document.querySelectorAll('[data-testid=back-to-events-list]')].some(vis)) {
       const selected = [...document.querySelectorAll('ion-tab-button.tab-selected')].find(vis) as HTMLElement | undefined;
-      screens.push(TABS[selected?.innerText.trim() ?? ''] ?? 'unknown-tab');
+      const selectedTab = TABS[selected?.innerText.trim() ?? ''] ?? 'unknown-tab';
+      // Selected tab button & url are not enough: also check that displayed tab content is consistent with them
+      // (a cached tabbed page may display its last visited tab content, whatever the url is)
+      const displaysSpeakerCards = [...document.querySelectorAll('ion-tabs ion-card.speakerCard')].some(vis);
+      const contentMismatch = (selectedTab === 'speakers') !== displaysSpeakerCards;
+      screens.push(contentMismatch ? `${selectedTab}(content-mismatch)` : selectedTab);
     }
     return {
       url: location.pathname,
@@ -79,6 +84,16 @@ export async function expectScreen(page: Page, screen: Screen) {
     screens: [screen],
     visibleTabBars: ['event-list', 'talk-details', 'speaker-details'].includes(screen) ? 0 : 1,
   });
+}
+
+/**
+ * Same as expectScreen(), but re-checks it after a while: some glitches (like a cached tabbed page switching back to
+ * its last visited tab content) only show up after the screen *looked* ok for a short period of time
+ */
+export async function expectStableScreen(page: Page, screen: Screen) {
+  await expectScreen(page, screen);
+  await page.waitForTimeout(1500);
+  await expectScreen(page, screen);
 }
 
 function firstVisible(locator: Locator) {

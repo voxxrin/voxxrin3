@@ -1,12 +1,12 @@
 import { test } from '@playwright/test';
-import { EVENT_ID, expectScreen, nav, TALK_WITHOUT_DETAILS } from '../support/navigation';
+import { EVENT_ID, expectScreen, expectStableScreen, nav, TALK_WITHOUT_DETAILS } from '../support/navigation';
 
 test.describe('Event list <-> event schedule', () => {
   test('list -> schedule -> talk (close button) -> schedule -> header back -> list, then re-enter event', async ({ page }) => {
     await nav.openApp(page);
     await expectScreen(page, 'event-list');
     await nav.openEvent(page);
-    await expectScreen(page, 'schedule');
+    await expectStableScreen(page, 'schedule');
     await nav.openTalk(page);
     await expectScreen(page, 'talk-details');
     await nav.closeTalk(page);
@@ -14,7 +14,7 @@ test.describe('Event list <-> event schedule', () => {
     await nav.headerBack(page);
     await expectScreen(page, 'event-list');
     await nav.openEvent(page);
-    await expectScreen(page, 'schedule');
+    await expectStableScreen(page, 'schedule');
     await nav.openTalk(page);
     await expectScreen(page, 'talk-details');
     await nav.closeTalk(page);
@@ -25,7 +25,7 @@ test.describe('Event list <-> event schedule', () => {
     await nav.openApp(page);
     await expectScreen(page, 'event-list');
     await nav.openEvent(page);
-    await expectScreen(page, 'schedule');
+    await expectStableScreen(page, 'schedule');
     await nav.openTalk(page);
     await expectScreen(page, 'talk-details');
     await nav.browserBack(page);
@@ -56,6 +56,8 @@ test.describe('Event tabs', () => {
     await expectScreen(page, 'schedule');
     await nav.browserBack(page);
     await expectScreen(page, 'event-list');
+    await nav.openEvent(page);
+    await expectStableScreen(page, 'schedule');
   });
 
   test('[issue#1] speakers tab -> speaker details (close button / browser back) -> speakers tab -> header back', async ({ page }) => {
@@ -88,7 +90,7 @@ test.describe('Event tabs', () => {
     await nav.headerBack(page);
     await expectScreen(page, 'event-list');
     await nav.openEvent(page);
-    await expectScreen(page, 'schedule');
+    await expectStableScreen(page, 'schedule');
   });
 
   test('[issue#1] header back after having used browser back across tabs returns to event list', async ({ page }) => {
@@ -105,7 +107,7 @@ test.describe('Event tabs', () => {
     await nav.headerBack(page);
     await expectScreen(page, 'event-list');
     await nav.openEvent(page);
-    await expectScreen(page, 'schedule');
+    await expectStableScreen(page, 'schedule');
   });
 
   test('header back after browser back (tabs only) + forward returns to event list', async ({ page }) => {
