@@ -9,7 +9,7 @@ import {
 import {CrawlerKind} from "../crawl";
 import {ISO_DATETIME_PARSER} from "../../utils/zod-parsers";
 import {FullEventBuilder} from "../full-event.builder";
-import {omit} from "lodash";
+import {omit, partition} from "lodash";
 import {Temporal} from "@js-temporal/polyfill";
 
 
@@ -77,7 +77,14 @@ export const SINGLE_FILE_CRAWLER: CrawlerKind<typeof SINGLE_FILE_DESCRIPTOR_PARS
       fullEventBuilder.addThemedLanguage(lang);
     })
 
-    descriptor.talks.forEach(talk => {
+    // Overflow entries (same talk id, retransmitted in another room) must not be registered as regular talks:
+    // they would overwrite the main detailed talk (which would then never be persisted, as overflow talks are skipped
+    // when storing detailed talks). They are allocated once every main talk has been registered, whatever their
+    // order in the descriptor.
+    const mainTalkIds = new Set(descriptor.talks.filter(talk => !talk.isOverflow).map(talk => talk.id));
+    const [overflowTalks, mainTalks] = partition(descriptor.talks, talk => talk.isOverflow && mainTalkIds.has(talk.id));
+
+    mainTalks.forEach(talk => {
       talk.speakers.forEach(speaker => {
         fullEventBuilder.addSpeaker(speaker);
       })
@@ -91,6 +98,14 @@ export const SINGLE_FILE_CRAWLER: CrawlerKind<typeof SINGLE_FILE_DESCRIPTOR_PARS
         talkId: talk.id,
         start: talk.start,
         maybeRoomId: talk.roomId,
+      })
+    })
+
+    overflowTalks.forEach(talk => {
+      fullEventBuilder.allocateOverflowForTalk({
+        talkId: talk.id,
+        start: talk.start,
+        inRoomId: talk.roomId,
       })
     })
 
