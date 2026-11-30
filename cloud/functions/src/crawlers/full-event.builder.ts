@@ -259,13 +259,19 @@ export class FullEventBuilder {
       if(!speaker) {
         throw new Error(`[talk ${talk.id}] Not able to find speaker [${talkSpeaker.id}] during talk allocation (start=${start})`)
       }
-      speaker.talks.forEach(talk => {
-        talk.allocation = {
-          start: timeslotBase.start,
-          end: timeslotBase.end,
-          room: maybeRoom,
-        }
-      })
+      // Overflow allocations must not override the main talk allocation (room) displayed on speaker pages
+      if(talk.isOverflow) {
+        return;
+      }
+      speaker.talks
+        .filter(speakerTalk => speakerTalk.id === talk.id)
+        .forEach(speakerTalk => {
+          speakerTalk.allocation = {
+            start: timeslotBase.start,
+            end: timeslotBase.end,
+            room: maybeRoom,
+          }
+        })
     });
 
     return this;
