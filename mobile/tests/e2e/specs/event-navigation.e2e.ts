@@ -166,6 +166,36 @@ test.describe('Sub pages', () => {
     await expectScreen(page, 'speakers');
   });
 
+  test('clicking a speaker on a schedule talk card opens speaker details, closing it gets back to schedule', async ({ page }) => {
+    await nav.openApp(page);
+    await nav.openEvent(page);
+    await expectStableScreen(page, 'schedule');
+    await nav.openSpeakerFromTalkCard(page);
+    await expectScreen(page, 'speaker-details');
+    await nav.closeSpeaker(page);
+    await expectScreen(page, 'schedule');
+    await nav.openSpeakerFromTalkCard(page);
+    await expectScreen(page, 'speaker-details');
+    await nav.browserBack(page);
+    await expectScreen(page, 'schedule');
+    await nav.headerBack(page);
+    await expectScreen(page, 'event-list');
+  });
+
+  test('clicking a speaker from talk details opens speaker details, closing it gets back to talk details', async ({ page }) => {
+    await nav.openApp(page);
+    await nav.openEvent(page);
+    await expectStableScreen(page, 'schedule');
+    await nav.openTalk(page);
+    await expectScreen(page, 'talk-details');
+    await nav.openSpeakerFromTalkDetails(page);
+    await expectScreen(page, 'speaker-details');
+    await nav.closeSpeaker(page);
+    await expectScreen(page, 'talk-details');
+    await nav.closeTalk(page);
+    await expectScreen(page, 'schedule');
+  });
+
   test('[issue#4] talk without detailed talk document still offers a way to close the page', async ({ page }) => {
     await nav.openApp(page);
     await nav.openEvent(page);

@@ -111,6 +111,10 @@ export const nav = {
     firstVisible(page.locator('.ion-page:not(.ion-page-hidden) ion-card.talkCard', { hasText: title })).click(),
   openSpeaker: (page: Page, index = 0) =>
     page.locator('.ion-page:not(.ion-page-hidden) ion-card.speakerCard').filter({ visible: true }).nth(index).click(),
+  openSpeakerFromTalkCard: (page: Page, title = TALK_WITH_DETAILS) =>
+    firstVisible(page.locator('.ion-page:not(.ion-page-hidden) ion-card.talkCard', { hasText: title }).locator('.avatarItem')).click(),
+  openSpeakerFromTalkDetails: (page: Page) =>
+    firstVisible(page.locator('.ion-page:not(.ion-page-hidden) .talkDetails-speakers-list ion-item')).click(),
   browserBack: (page: Page) => page.goBack({ waitUntil: 'commit' }),
   browserForward: (page: Page) => page.goForward({ waitUntil: 'commit' }),
 };
