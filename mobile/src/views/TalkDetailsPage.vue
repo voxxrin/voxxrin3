@@ -65,7 +65,8 @@
           {{ LL.Speakers() }}
         </vox-divider>
         <ion-list class="talkDetails-speakers-list">
-          <ion-item v-for="(speaker, index) in detailedTalkRef?.speakers" :key="speaker.id.value">
+          <ion-item v-for="(speaker, index) in detailedTalkRef?.speakers" :key="speaker.id.value"
+                    button :detail="false" @click="openSpeakerDetails(speaker)">
             <speaker-thumbnail size="64px" :is-highlighted="false" :speaker="speaker" />
             <div class="speakerInfo">
               <div class="speakerInfo-name">
@@ -125,6 +126,11 @@ const LOGGER = Logger.named("TalkDetailsPage");
 const ionRouter = useIonRouter();
 function closeAndNavigateBack() {
     goBackOrNavigateTo(ionRouter, `${getResolvedEventRootPathFromSpacedEventIdRef(spacedEventIdRef)}/schedule`, 0 /* talk details page is always opened through popups */)
+}
+
+function openSpeakerDetails(speaker: { id: { value: string } }) {
+    // Talk details page is not a tabbed page: a plain ionic navigation is enough here
+    ionRouter.navigate(`${getResolvedEventRootPathFromSpacedEventIdRef(spacedEventIdRef)}/speakers/${speaker.id.value}/details`, 'forward', 'push');
 }
 
 const spacedEventIdRef = useCurrentSpaceEventIdRef();

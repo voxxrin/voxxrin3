@@ -42,7 +42,8 @@
         {{talk.title}}
       </div>
       <div class="avatarGroup">
-        <div class="avatarItem" v-for="(speaker, index) in talk.speakers" :key="speaker.id.value">
+        <div class="avatarItem" v-for="(speaker, index) in talk.speakers" :key="speaker.id.value"
+             :class="{ '_clickable': speakersClickable }" @click="onSpeakerClicked($event, speaker)">
           <speaker-thumbnail size="48px" :is-highlighted="isHighlighted(talk, talkNotes) || talkNotes.isFavorite" :speaker="speaker" />
         </div>
       </div>
@@ -53,7 +54,12 @@
           <div class="speakers">
             <ion-icon v-if="speakerCount > 1" :icon="people"></ion-icon>
             <ion-icon v-else :icon="person"></ion-icon>
-            <span class="speakers-list">{{displayedSpeakers}}</span>
+            <span class="speakers-list" v-if="speakerCount === 0">???</span>
+            <span class="speakers-list" v-else>
+              <template v-for="(speaker, index) in talk.speakers" :key="speaker.id.value">
+                <span :class="{ '_clickable': speakersClickable }" @click="onSpeakerClicked($event, speaker)">{{speaker.fullName}}{{speaker.companyName ? ` (${speaker.companyName})` : ``}}</span><template v-if="index < speakerCount - 1">, </template>
+              </template>
+            </span>
           </div>
         </div>
         <div class="talkActions">
@@ -76,7 +82,8 @@ import {VoxxrinRoomStats} from "@/models/VoxxrinRoomStats";
 import {people, person} from "ionicons/icons";
 import RoomCapacityIndicator from "@/components/rooms/RoomCapacityIndicator.vue";
 import SpeakerThumbnail from "@/components/speaker/SpeakerThumbnail.vue";
-import {useCurrentSpaceEventIdRef} from "@/services/Spaces";
+import {getResolvedEventRootPathFromSpacedEventIdRef, useCurrentSpaceEventIdRef} from "@/services/Spaces";
+import {useTabbedPageNav} from "@/state/useTabbedPageNav";
 import {RoomId} from "@/models/VoxxrinRoom";
 
 const { LL } = typesafeI18n()
@@ -139,9 +146,17 @@ const talkLang = computed(() => {
 
 const spacedEventIdRef = useCurrentSpaceEventIdRef()
 
-const displayedSpeakers = props.talk!.speakers
-    .map(s => `${s.fullName}${s.companyName?` (${s.companyName})`:``}`)
-    .join(", ") || "???";
+// Only tabbed pages (schedule, favorites) can navigate through triggerTabbedPageNavigate. Other scopes
+// either already are the speaker page, or use card clicks for selection (rating)
+const speakersClickable = props.scope === 'schedule' || props.scope === 'favorites';
+const { triggerTabbedPageNavigate } = useTabbedPageNav();
+function onSpeakerClicked(event: Event, speaker: MinimumTalkAttrs['speakers'][number]) {
+    if(!speakersClickable) {
+        return;
+    }
+    event.stopPropagation();
+    triggerTabbedPageNavigate(`${getResolvedEventRootPathFromSpacedEventIdRef(spacedEventIdRef)}/speakers/${speaker.id.value}/details`, "forward", "push");
+}
 
 const speakerCount = props.talk!.speakers.length;
 
@@ -155,6 +170,10 @@ const theme = {
 </script>
 
 <style lang="scss" scoped>
+
+._clickable {
+  cursor: pointer;
+}
 
 .talkItemContainer {
   display: flex;
