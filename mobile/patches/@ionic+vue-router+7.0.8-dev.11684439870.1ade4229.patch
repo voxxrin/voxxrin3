@@ -1,0 +1,72 @@
+diff --git a/node_modules/@ionic/vue-router/dist/index.js b/node_modules/@ionic/vue-router/dist/index.js
+index 97f1d73..04cc2d3 100644
+--- a/node_modules/@ionic/vue-router/dist/index.js
++++ b/node_modules/@ionic/vue-router/dist/index.js
+@@ -212,18 +212,16 @@ const createLocationHistory = () => {
+                 }
+             }
+         }
+-        if (delta < -1) {
+-            return locationHistory[locationHistory.length - 1 + delta];
+-        }
+-        else {
+-            for (let i = locationHistory.length - 2; i >= 0; i--) {
+-                const ri = locationHistory[i];
+-                if (ri) {
+-                    if (ri.pathname === routeInfo.pushedByRoute) {
+-                        return ri;
+-                    }
+-                }
++        // Fix applied from https://github.com/ionic-team/ionic-framework/pull/29877/files
++        // available in @ionic/vue-router@8.3.4+
++        // see changelog: https://github.com/ionic-team/ionic-framework/blob/main/packages/vue-router/CHANGELOG.md#834-2024-10-30
++        for (let i = locationHistory.length - 2; i >= 0; i--) {
++          const ri = locationHistory[i];
++          if (ri) {
++            if (ri.pathname === routeInfo.pushedByRoute) {
++              return locationHistory[i + 1 + delta]
+             }
++          }
+         }
+         return undefined;
+     };
+@@ -762,9 +760,17 @@ const createIonRouter = (opts, router) => {
+             tab,
+         };
+     };
+-    const goBack = (routerAnimation) => {
++    // Voxxrin addition: optional `delta` (< 0) allowing to go back multiple history entries at once
++    // while keeping a "back" router direction, so that leaving views get properly removed (a raw router.go(delta)
++    // is seen as a "none" direction when leaving a tab, keeping the leaving tabbed page cached & re-used later)
++    const goBack = (routerAnimation, delta = -1) => {
+         setIncomingRouteParams("pop", "back", routerAnimation);
+-        router.back();
++        if (delta === -1) {
++            router.back();
++        }
++        else {
++            router.go(delta);
++        }
+     };
+     const goForward = (routerAnimation) => {
+         setIncomingRouteParams("push", "forward", routerAnimation);
+@@ -851,9 +857,16 @@ const createViewStacks = (router) => {
+                  * so the page 2 params are properly passed
+                  * to the developer's app.
+                  */
+-                const hasParameter = findMatchedRoute.path.includes(":");
+-                if (hasParameter && path !== viewItem.pathname) {
+-                    return false;
++                // Voxxrin fix: comparing full paths prevents parent routes having parameters (like a tabbed
++                // `/events/:eventId` page) from being matched once a child (tab) route changed, leading to a 2nd
++                // instance of the parent page being stacked. We only compare the matched route's own parameters.
++                // (still not fixed upstream as of @ionic/vue-router@9.0.14)
++                const paramNames = (findMatchedRoute.path.match(/:\w+/g) || []).map((p) => p.substring(1));
++                if (paramNames.length) {
++                    const viewItemParams = router.resolve(viewItem.pathname).params;
++                    if (paramNames.some((name) => String(resolvedPath.params[name]) !== String(viewItemParams[name]))) {
++                        return false;
++                    }
+                 }
+                 return viewItem;
+             }

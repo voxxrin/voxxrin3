@@ -6,6 +6,11 @@ import DocumentSnapshot = firestore.DocumentSnapshot;
 import {getAllSpaceIds} from "./space-utils";
 import {resolvedEventFirestorePath, resolvedEventsFirestorePath} from "@shared/utilities/event-utils";
 import {AllInOneTalkStats} from "@shared/event-stats";
+import {detailedTalksToSpeakersLineup} from "../../../models/Event";
+import {DetailedTalk} from "@shared/daily-schedule.firestore";
+import {toValidFirebaseKey} from "@shared/utilities/firebase.utils";
+import {LineupSpeaker} from "@shared/event-lineup.firestore";
+import {arrayDiff} from "@shared/utilities/arrays.utils";
 
 
 export async function getAllEventsDocs(opts: { includePrivateSpaces: boolean } = { includePrivateSpaces: false }) {
@@ -44,4 +49,28 @@ export async function getAllEventsWithTalksStats(opts: { includePrivateSpaces: b
 
 export function getMaybeSpaceTokenOf(event: ListableEvent) {
   return event.visibility === 'private' ? event.spaceToken : undefined;
+}
+
+export async function createAllSpeakers(eventTalks: DetailedTalk[], maybeSpaceToken: string|undefined, eventId: string) {
+  const lineupSpeakers = detailedTalksToSpeakersLineup(eventTalks);
+
+  const eventRootPath = resolvedEventFirestorePath(eventId, maybeSpaceToken);
+  const eventSpeakersColl = db.collection(`${eventRootPath}/speakers`)
+  const existingSpeakerDocs = await eventSpeakersColl.listDocuments()
+
+  const speakersDiff = arrayDiff(existingSpeakerDocs, lineupSpeakers, doc => doc.id, sp => sp.id);
+  await Promise.all([
+    ...speakersDiff.elementsToRemove.map(docToRemove => docToRemove.delete()),
+    ...speakersDiff.elementsToAdd.map(lineupSpeakerToAdd => db.doc(`${eventRootPath}/speakers/${toValidFirebaseKey(lineupSpeakerToAdd.id)}`).set(lineupSpeakerToAdd)),
+    ...speakersDiff.elementsAlreadyPresent.map(async ({ origin: speakerDoc, target: lineupSpeaker }) => speakerDoc.update(lineupSpeaker)),
+  ])
+
+  const allInOneSpeakers = lineupSpeakers.reduce((allInOneSpeakers, lineupSpeaker) => {
+    allInOneSpeakers[lineupSpeaker.id] = lineupSpeaker;
+    return allInOneSpeakers;
+  }, {} as Record<string, LineupSpeaker>)
+
+  await db.doc(`${eventRootPath}/speakers-allInOne/self`).set(allInOneSpeakers);
+
+  return { createdSpeakers: lineupSpeakers }
 }

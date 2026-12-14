@@ -1,5 +1,5 @@
 import {z} from "zod";
-import {FullEvent} from "../../models/Event";
+import {detailedTalksToSpeakersLineup, FullEvent} from "../../models/Event";
 import {ISODatetime, ISOLocalDate} from "@shared/type-utils";
 import {Temporal} from "@js-temporal/polyfill";
 import {
@@ -166,7 +166,6 @@ export const LA_PRODUCT_CONF_CRAWLER: CrawlerKind<typeof LA_PRODUCT_CONF_DESCRIP
 
                 const track = descriptor.talkTracks[tabIdx];
                 const detailedTalk: DetailedTalk = {
-                  start, end,
                   speakers: ts.speakers,
                   format: {
                     id: format.id,
@@ -182,8 +181,9 @@ export const LA_PRODUCT_CONF_CRAWLER: CrawlerKind<typeof LA_PRODUCT_CONF_DESCRIP
                   description: '',
                   tags: [],
                   isOverflow: false,
-                        assets: []
-                    };
+                  assets: [],
+                  allocation: { start, end, }
+                };
 
                 talks.push(detailedTalk);
 
@@ -256,6 +256,7 @@ export const LA_PRODUCT_CONF_CRAWLER: CrawlerKind<typeof LA_PRODUCT_CONF_DESCRIP
             logoUrl: descriptor.logoUrl,
             timezone: descriptor.timezone,
             peopleDescription: descriptor.peopleDescription || "",
+            buyTicketsUrl: descriptor.buyTicketsUrl || null,
             backgroundUrl: descriptor.backgroundUrl,
             theming: descriptor.theming as ConferenceDescriptor['theming'],
             rooms: descriptor.rooms,
@@ -272,7 +273,7 @@ export const LA_PRODUCT_CONF_CRAWLER: CrawlerKind<typeof LA_PRODUCT_CONF_DESCRIP
 
         const fullEvent: FullEvent = {
             id: eventId,
-            info: {
+            listableEventInfo: {
                 id: eventId,
                 title: descriptor.title,
                 days: descriptor.days as any,
@@ -282,12 +283,14 @@ export const LA_PRODUCT_CONF_CRAWLER: CrawlerKind<typeof LA_PRODUCT_CONF_DESCRIP
                 location: descriptor.location,
                 logoUrl: descriptor.logoUrl,
                 timezone: descriptor.timezone,
-                peopleDescription: descriptor.peopleDescription as any,
+                peopleDescription: descriptor.peopleDescription,
+                buyTicketsUrl: descriptor.buyTicketsUrl || null,
                 backgroundUrl: descriptor.backgroundUrl
             },
             conferenceDescriptor: confDescriptor,
             daySchedules: [{ day: LOCAL_DATE, timeSlots }],
             talks,
+            lineupSpeakers: detailedTalksToSpeakersLineup(talks),
         };
 
         return fullEvent;

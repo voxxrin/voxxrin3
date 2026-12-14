@@ -1,14 +1,10 @@
-import {BreakTimeslotWithPotentiallyUnknownIcon, FullEvent} from "../../models/Event";
+import {BreakTimeslotWithPotentiallyUnknownIcon, detailedTalksToSpeakersLineup, FullEvent} from "../../models/Event";
 import {z} from "zod";
 import {
-  BREAK_PARSER,
   BREAK_TIME_SLOT_PARSER,
   EVENT_DESCRIPTOR_PARSER,
   EVENT_FEATURES_CONFIG_PARSER, EVENT_THEME_PARSER,
   RATINGS_CONFIG_PARSER, ROOM_PARSER,
-  SPEAKER_PARSER,
-  TALK_PARSER,
-  TALKS_TIME_SLOT_PARSER, THEMABLE_LANGUAGE_PARSER,
   THEMABLE_TALK_FORMAT_PARSER,
   THEMABLE_TALK_TRACK_PARSER
 } from "../crawler-parsers";
@@ -244,11 +240,11 @@ export const OPENPLANNER_CRAWLER: CrawlerKind<typeof OPENPLANNER_DESCRIPTOR_PARS
 
             const detailedTalk: DetailedTalk = {
               ...talk,
-              start, end,
               tags: session.tags,
               assets: [],
               description: session.abstract || "",
               summary: session.abstract || "",
+              allocation: { start, end, }
             }
 
             talks.push(detailedTalk);
@@ -257,8 +253,7 @@ export const OPENPLANNER_CRAWLER: CrawlerKind<typeof OPENPLANNER_DESCRIPTOR_PARS
               .with(P.nullish, () => {
                 const talksTimeslot: TalksTimeSlot = {
                   id: timeRangeId,
-                  start: detailedTalk.start,
-                  end: detailedTalk.end,
+                  start, end,
                   type: 'talks',
                   talks: []
                 }
@@ -298,6 +293,7 @@ export const OPENPLANNER_CRAWLER: CrawlerKind<typeof OPENPLANNER_DESCRIPTOR_PARS
           title: descriptor.title || openPlannerSchedule.title,
           description: descriptor.description,
           peopleDescription: descriptor.peopleDescription || '',
+          buyTicketsUrl: descriptor.buyTicketsUrl || null,
           timezone,
           logoUrl: descriptor.logoUrl || openPlannerSchedule.logoUrl,
           backgroundUrl: descriptor.backgroundUrl || openPlannerSchedule.backgroundUrl,
@@ -323,11 +319,12 @@ export const OPENPLANNER_CRAWLER: CrawlerKind<typeof OPENPLANNER_DESCRIPTOR_PARS
         },
         daySchedules: dailySchedules,
         talks,
-        info: {
+        listableEventInfo: {
           id: eventId,
           title: descriptor.title || openPlannerSchedule.title,
           description: descriptor.description,
           peopleDescription: descriptor.peopleDescription || '',
+          buyTicketsUrl: descriptor.buyTicketsUrl || null,
           timezone,
           days: openPlannerSchedule.days,
           logoUrl: descriptor.logoUrl || openPlannerSchedule.logoUrl,
@@ -335,7 +332,8 @@ export const OPENPLANNER_CRAWLER: CrawlerKind<typeof OPENPLANNER_DESCRIPTOR_PARS
           location: descriptor.location,
           theming: descriptor.theming || openPlannerSchedule.theming,
           keywords: descriptor.keywords
-        }
+        },
+        lineupSpeakers: detailedTalksToSpeakersLineup(talks),
       }
 
       return event

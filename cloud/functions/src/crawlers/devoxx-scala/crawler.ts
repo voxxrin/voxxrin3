@@ -19,7 +19,7 @@ import {
   ThemedTalkFormat,
   ThemedTrack
 } from "@shared/daily-schedule.firestore"
-import {FullEvent} from "../../models/Event";
+import {detailedTalksToSpeakersLineup, FullEvent} from "../../models/Event";
 import {ISODatetime} from "@shared/type-utils";
 import {Temporal} from "@js-temporal/polyfill";
 import {z} from "zod";
@@ -129,6 +129,7 @@ export const DEVOXX_SCALA_CRAWLER: CrawlerKind<typeof DEVOXX_SCALA_DESCRIPTOR_PA
                 const start = Temporal.Instant.fromEpochMilliseconds(timeslot.fromTimeMillis).toString() as ISODatetime,
                      end = Temporal.Instant.fromEpochMilliseconds(timeslot.toTimeMillis).toString() as ISODatetime;
 
+                const timeRangeId = `${start}--${end}` as const;
                 const base = { start, end }
 
                 return match(timeslot)
@@ -190,7 +191,6 @@ export const DEVOXX_SCALA_CRAWLER: CrawlerKind<typeof DEVOXX_SCALA_DESCRIPTOR_PA
 
 
                         const detailedTalk: DetailedTalk = {
-                            ...base,
                             id: timeslot.slotId,
                             title: talk.title,
                             speakers: talkSpeakers,
@@ -205,16 +205,17 @@ export const DEVOXX_SCALA_CRAWLER: CrawlerKind<typeof DEVOXX_SCALA_DESCRIPTOR_PA
                             description: talk.summaryAsHtml,
                             tags: [],
                             isOverflow: false,
-                            assets: []
+                            assets: [],
+                            allocation: { start, end, }
                         }
 
                         talks.push(detailedTalk);
 
-                        return { ...base, type: 'talks', talk: detailedTalk };
+                        return { id: timeRangeId, start, end, type: 'talks', talk: detailedTalk };
                     }).with({break: P.not(P.nullish)}, ({break: breakEntry}) => {
                         const breakSlot: BreakTimeSlot = {
                             ...base,
-                            id: `${base.start}--${base.end}--${room.id}`,
+                            id: `${timeRangeId}--${room.id}`,
                             type: 'break',
                             break: {
                                 title: breakEntry.nameEN,
@@ -267,11 +268,12 @@ export const DEVOXX_SCALA_CRAWLER: CrawlerKind<typeof DEVOXX_SCALA_DESCRIPTOR_PA
             return voxxrinSchedule;
         }));
 
-        const eventInfo: FullEvent['info'] = {
+        const eventInfo: FullEvent['listableEventInfo'] = {
             id: eventId,
             title: descriptor.title,
             description: conferenceResourceUrl.resource.label,
             peopleDescription: descriptor.peopleDescription,
+            buyTicketsUrl: descriptor.buyTicketsUrl || null,
             timezone: descriptor.timezone,
             days: descriptor.days,
             logoUrl: descriptor.logoUrl,
@@ -299,8 +301,9 @@ export const DEVOXX_SCALA_CRAWLER: CrawlerKind<typeof DEVOXX_SCALA_DESCRIPTOR_PA
         }
 
         const event: FullEvent = {
-            id: eventId, info: eventInfo, daySchedules: dailySchedules,
-            talks, conferenceDescriptor: eventDescriptor
+            id: eventId, listableEventInfo: eventInfo, daySchedules: dailySchedules,
+            talks, conferenceDescriptor: eventDescriptor,
+            lineupSpeakers: detailedTalksToSpeakersLineup(talks),
         }
         return event
     }

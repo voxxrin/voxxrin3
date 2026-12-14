@@ -10,7 +10,6 @@ import {ConferenceOrganizerSpace} from "@shared/conference-organizer-space.fires
 import {eventLastUpdateRefreshed} from "../functions/firestore/firestore-utils";
 import {http} from "./utils";
 import {
-  Break,
   BreakTimeSlot,
   DailySchedule,
   DetailedTalk,
@@ -29,6 +28,7 @@ import { marked } from 'marked'
 import {
   resolvedEventFirestorePath,
 } from "@shared/utilities/event-utils";
+import {createAllSpeakers} from "../functions/firestore/services/event-utils";
 import { DocumentSnapshot } from "firebase-admin/firestore";
 
 export type CrawlerKind<ZOD_TYPE extends z.ZodType> = {
@@ -233,7 +233,7 @@ export function sanityCheckEvent(event: FullEvent) {
     if(!descriptorFormatIds.includes(talk.format.id)) {
       unknownValues.unknownFormats.set(talk.format.id, talk.format);
     }
-    if(!descriptorRoomIds.includes(talk.room.id)) {
+    if(talk.room && !descriptorRoomIds.includes(talk.room.id)) {
       unknownValues.unknownRooms.set(talk.room.id, talk.room);
     }
     talkLangs.add(talk.language);
@@ -307,8 +307,8 @@ export function sanityCheckEvent(event: FullEvent) {
     }
   }
 
-  if(!isValidTimezone(event.info.timezone)) {
-    crawlingMessages.push({ msg: `Invalid timezone: ${event.info.timezone}`, severity: 'ERROR' });
+  if(!isValidTimezone(event.listableEventInfo.timezone)) {
+    crawlingMessages.push({ msg: `Invalid timezone: ${event.listableEventInfo.timezone}`, severity: 'ERROR' });
   }
 
   return crawlingMessages;
@@ -319,33 +319,33 @@ const saveEvent = async function (event: FullEvent, crawlerDescriptor: z.infer<t
 
     const websiteUrl = (event.conferenceDescriptor.infos?.socialMedias || []).find(sm => sm.type === 'website')?.href || ""
     const baseListableEvent = {
-      ...event.info,
+      ...event.listableEventInfo,
       eventFamily: crawlerDescriptor.eventFamily,
       eventName: crawlerDescriptor.eventName,
       websiteUrl,
     } as const
 
-    const [spaceToken, spaceContext, listableEvent]: [string|undefined, string, ListableEvent] =
+    const [maybeSpaceToken, spaceContext, listableEvent]: [string|undefined, string, ListableEvent] =
       crawlerDescriptor.visibility === 'public'
         ? [undefined, 'public space', { ...baseListableEvent, visibility: 'public' }]
         : [crawlerDescriptor.spaceToken, `private space: ${crawlerDescriptor.spaceToken}`, {...baseListableEvent, visibility: 'private', spaceToken: crawlerDescriptor.spaceToken}]
 
-    if(spaceToken) {
-      const space = await db.doc(`/spaces/${spaceToken}`).get()
+    if(maybeSpaceToken) {
+      const space = await db.doc(`/spaces/${maybeSpaceToken}`).get()
       // Creating (dummy) space entry so that we can list spaces serverside (we can't list ids from empty docs)
       if(!space.exists) {
-        space.ref.set({ spaceToken });
+        space.ref.set({ spaceToken: maybeSpaceToken });
       }
     }
 
-    await db.doc(resolvedEventFirestorePath(event.id, spaceToken)).set(listableEvent)
+    await db.doc(resolvedEventFirestorePath(event.id, maybeSpaceToken)).set(listableEvent)
 
-    const talksStatsAllInOneDoc = await db.doc(`${resolvedEventFirestorePath(event.id, spaceToken)}/talksStats-allInOne/self`).get()
+    const talksStatsAllInOneDoc = await db.doc(`${resolvedEventFirestorePath(event.id, maybeSpaceToken)}/talksStats-allInOne/self`).get()
     if(!talksStatsAllInOneDoc.exists) {
-        await db.doc(`${resolvedEventFirestorePath(event.id, spaceToken)}/talksStats-allInOne/self`).set({})
+        await db.doc(`${resolvedEventFirestorePath(event.id, maybeSpaceToken)}/talksStats-allInOne/self`).set({})
     }
 
-    const firestoreEvent = db.doc(`${resolvedEventFirestorePath(event.id, spaceToken)}`);
+    const firestoreEvent = db.doc(`${resolvedEventFirestorePath(event.id, maybeSpaceToken)}`);
     const organizerSpaceEntries = await firestoreEvent
         .collection('organizer-space')
         .listDocuments();
@@ -361,9 +361,9 @@ const saveEvent = async function (event: FullEvent, crawlerDescriptor: z.infer<t
             await firestoreEvent.collection('organizer-space').doc(organizerSecretToken).set(organizerSpaceContent)
 
             await Promise.all(event.daySchedules.map(async daySchedule => {
-                const dailyRating = await db.doc(`${resolvedEventFirestorePath(event.id, spaceToken)}/organizer-space/${organizerSecretToken}/daily-ratings/${daySchedule.day}`).get()
+                const dailyRating = await db.doc(`${resolvedEventFirestorePath(event.id, maybeSpaceToken)}/organizer-space/${organizerSecretToken}/daily-ratings/${daySchedule.day}`).get()
                 if(!dailyRating.exists) {
-                    await db.doc(`${resolvedEventFirestorePath(event.id, spaceToken)}/organizer-space/${organizerSecretToken}/daily-ratings/${daySchedule.day}`).set({});
+                    await db.doc(`${resolvedEventFirestorePath(event.id, maybeSpaceToken)}/organizer-space/${organizerSecretToken}/daily-ratings/${daySchedule.day}`).set({});
                 }
             }))
 
@@ -376,11 +376,16 @@ const saveEvent = async function (event: FullEvent, crawlerDescriptor: z.infer<t
             throw new Error(`More than 1 organizer-space entries detected (${organizerSpaceEntries.length}) for event ${event.id} (${spaceContext})`);
         })
 
-    const talkFeedbacksDoc = await db.collection(`${resolvedEventFirestorePath(event.id, spaceToken)}/organizer-space/${organizerSecretToken}/ratings`).listDocuments()
+    const talkFeedbacksDoc = await db.collection(`${resolvedEventFirestorePath(event.id, maybeSpaceToken)}/organizer-space/${organizerSecretToken}/ratings`).listDocuments()
     const ratingsTalkIds = talkFeedbacksDoc.map(doc => doc.id);
     await Promise.all([
         ...event.daySchedules.map(async daySchedule => {
-          const dailyRatings = (await db.doc(`${resolvedEventFirestorePath(event.id, spaceToken)}/organizer-space/${organizerSecretToken}/daily-ratings/${daySchedule.day}`).get()).data() as Record<string, object>;
+          const dailyRatingsDoc = db.doc(`${resolvedEventFirestorePath(event.id, maybeSpaceToken)}/organizer-space/${organizerSecretToken}/daily-ratings/${daySchedule.day}`);
+          let dailyRatings = (await dailyRatingsDoc.get()).data() as Record<string, object>;
+          if(!dailyRatings) {
+            dailyRatings = {};
+            await dailyRatingsDoc.create(dailyRatings);
+          }
           const talkIds = daySchedule.timeSlots.flatMap(ts => ts.type === 'talks' ? ts.talks.map(t => t.id) : [])
           const dailyRatingsToUpdate = talkIds.reduce((dailyRatingsToUpdate, talkId) => {
             if(!dailyRatings[talkId]) {
@@ -390,12 +395,12 @@ const saveEvent = async function (event: FullEvent, crawlerDescriptor: z.infer<t
           }, {} as Record<string, object>)
 
           if(Object.keys(dailyRatingsToUpdate).length) {
-            await db.doc(`${resolvedEventFirestorePath(event.id, spaceToken)}/organizer-space/${organizerSecretToken}/daily-ratings/${daySchedule.day}`).update(dailyRatingsToUpdate);
+            await dailyRatingsDoc.update(dailyRatingsToUpdate);
           }
         }),
         ...event.talks.map(async talk => {
           if(!ratingsTalkIds.includes(talk.id) && !talk.isOverflow) {
-            await db.doc(`${resolvedEventFirestorePath(event.id, spaceToken)}/organizer-space/${organizerSecretToken}/ratings/${talk.id}`).create({})
+            await db.doc(`${resolvedEventFirestorePath(event.id, maybeSpaceToken)}/organizer-space/${organizerSecretToken}/ratings/${talk.id}`).create({})
           }
         })
     ])
@@ -436,7 +441,7 @@ const saveEvent = async function (event: FullEvent, crawlerDescriptor: z.infer<t
         }
     }))
 
-    const talksCollectionRefBeforeUpdate = (await db.collection(`/${resolvedEventFirestorePath(event.id, spaceToken)}/talks`).listDocuments()) || []
+    const talksCollectionRefBeforeUpdate = (await db.collection(`/${resolvedEventFirestorePath(event.id, maybeSpaceToken)}/talks`).listDocuments()) || []
     const talkIdsHashBeforeUpdate = talksCollectionRefBeforeUpdate.map(talk => talk.id).sort().join(",")
 
     await Promise.all(event.talks.map(async talk => {
@@ -484,12 +489,15 @@ const saveEvent = async function (event: FullEvent, crawlerDescriptor: z.infer<t
         }
     }));
 
-    const talksCollectionRefAfterUpdate = (await db.collection(`/${resolvedEventFirestorePath(event.id, spaceToken)}/talks`).listDocuments()) || []
+    const talksCollectionRefAfterUpdate = (await db.collection(`/${resolvedEventFirestorePath(event.id, maybeSpaceToken)}/talks`).listDocuments()) || []
     const talkIdsHashAfterUpdate = talksCollectionRefAfterUpdate.map(talk => talk.id).sort().join(",")
 
     if(talkIdsHashBeforeUpdate !== talkIdsHashAfterUpdate) {
-        await eventLastUpdateRefreshed(spaceToken, event.id, ['talkListUpdated']);
+        await eventLastUpdateRefreshed(maybeSpaceToken, event.id, ['talkListUpdated']);
     }
+
+    const { createdSpeakers } = await createAllSpeakers(event.talks, maybeSpaceToken, event.id);
+    console.log(`Created ${createdSpeakers.length} speakers !`)
 
     try {
         // TODO: Remove me once watch later will be properly implemented !
@@ -514,7 +522,7 @@ const saveEvent = async function (event: FullEvent, crawlerDescriptor: z.infer<t
         error(`Error while storing event's organizer-space content`)
     }
 
-    await ensureRoomsStatsFilledFor(spaceToken, event.id)
+    await ensureRoomsStatsFilledFor(maybeSpaceToken, event.id)
 }
 
 type ContentTransformation = {

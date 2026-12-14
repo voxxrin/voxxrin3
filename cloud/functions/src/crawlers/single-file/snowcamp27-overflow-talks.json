@@ -1,0 +1,558 @@
+{
+  "title": "Snowcamp 2027",
+  "headingTitle": "Snowcamp 2027",
+  "headingSubTitle": null,
+  "headingBackground": null,
+  "description": "New conference description",
+  "timezone": "Europe/Paris",
+  "peopleDescription": "2 days of shared experiences",
+  "location": {
+    "country": "France",
+    "city": "Grenoble",
+    "address": "Av. d'Innsbruck, 38100 Grenoble",
+    "coords": {
+      "latitude": 45.1547698,
+      "longitude": 5.73555598
+    }
+  },
+  "keywords": [
+    "tech",
+    "web"
+  ],
+  "days": [
+    {
+      "id": "day-1770543140718",
+      "localDate": "2027-01-14"
+    },
+    {
+      "id": "day-1771089292807",
+      "localDate": "2027-01-15"
+    }
+  ],
+  "infos": {
+    "floorPlans": [
+      {
+        "label": "1er étage",
+        "pictureUrl": "https://snowcamp.io/img/alpexpo/plan_alpexpo_espace1968.png"
+      }
+    ],
+    "socialMedias": [],
+    "sponsors": [
+      {
+        "type": "Flocon",
+        "typeColor": "#FFFFFF",
+        "sponsorships": [
+          {
+            "name": "Sopra Steria Group Grenoble",
+            "logoUrl": "https://www.soprasteria.fr/ResourcePackages/Bootstrap4/assets/dist/logos/logo-soprasteria.svg",
+            "href": "https://www.soprasteria.com/"
+          },
+          {
+            "name": "CGI",
+            "logoUrl": "https://snowcamp.io/img/sponsors/cgi.2022.jpg",
+            "href": "https://cgi.com"
+          },
+          {
+            "name": "Groupe SAMSE",
+            "logoUrl": "",
+            "href": "https://www.groupe-samse.fr/"
+          },
+          {
+            "name": "Ping Identity",
+            "logoUrl": "https://www.pingidentity.com/content/dam/picr/nav/Ping-Logo-2.svg",
+            "href": "https://www.pingidentity.com/"
+          },
+          {
+            "name": "ALMA",
+            "logoUrl": "https://www.alma.fr/wp-content/uploads/2025/09/logo-alma-2019_RVB_300pix.png",
+            "href": "https://www.alma.fr/en/"
+          },
+          {
+            "name": "KLS GROUP",
+            "logoUrl": "https://www.kls-group.fr/wp-content/uploads/2025/03/logo_kls_logistic_header.png",
+            "href": "https://www.kls-group.fr/"
+          },
+          {
+            "name": "Zenika",
+            "logoUrl": "https://zenika-website.cdn.prismic.io/zenika-website/031605ee-bdcf-4945-8e13-377abef45b9d_logo_dark.svg",
+            "href": "https://www.zenika.com/en-US"
+          }
+        ],
+        "typeFontColor": "#000000"
+      },
+      {
+        "type": "Etoile",
+        "typeColor": "#FCFF3D",
+        "sponsorships": [
+          {
+            "name": "OPEN",
+            "logoUrl": "https://storiesout.com/wp-content/uploads/2024/06/logo-2.webp",
+            "href": "https://www.open.global/"
+          },
+          {
+            "name": "Clever Cloud",
+            "logoUrl": "https://www.clever.cloud/app/themes/Starter/assets/img/brand-assets/logo_on_white.png",
+            "href": "https://www.clever.cloud/"
+          },
+          {
+            "name": "Moodys",
+            "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Moody%27s_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+            "href": "https://www.moodys.com/"
+          },
+          {
+            "name": "KAIZEN Solutions",
+            "logoUrl": "https://kaizen-solutions.net/img/logo-kaizen-2x.webp",
+            "href": "https://kaizen-solutions.net/"
+          }
+        ],
+        "typeFontColor": "#000000"
+      },
+      {
+        "type": "Meet&Greet",
+        "typeColor": "#1F77B4",
+        "sponsorships": [
+          {
+            "name": "KAIZEN Solutions",
+            "logoUrl": "",
+            "href": ""
+          }
+        ],
+        "typeFontColor": "#FFFFFF"
+      }
+    ]
+  },
+  "features": {
+    "favoritesEnabled": true,
+    "roomsDisplayed": false,
+    "remindMeOnceVideosAreAvailableEnabled": false,
+    "showInfosTab": true,
+    "hideLanguages": [],
+    "showRoomCapacityIndicator": false,
+    "ratings": {
+      "scale": {
+        "enabled": true,
+        "icon": "star",
+        "labels": [
+          "Je me suis endormi",
+          "Passable",
+          "C'était intéressant !",
+          "La meilleure présentation de ma vie 🤩 !"
+        ]
+      },
+      "bingo": {
+        "enabled": true,
+        "choices": [
+          {
+            "id": "1",
+            "label": "Excellent !"
+          },
+          {
+            "id": "2",
+            "label": "Drôle/original 😃"
+          },
+          {
+            "id": "3",
+            "label": "Instructif 🤓"
+          },
+          {
+            "id": "4",
+            "label": "Super intéressant 👍"
+          },
+          {
+            "id": "5",
+            "label": "Très bon orateur/oratrice 👏"
+          },
+          {
+            "id": "6",
+            "label": "Pas clair 🧐"
+          },
+          {
+            "id": "7",
+            "label": "Trop complexe 🤯"
+          },
+          {
+            "id": "8",
+            "label": "Trop basique, j'ai rien appris"
+          },
+          {
+            "id": "9",
+            "label": "Pas assez de démos/exemples 🤔"
+          },
+          {
+            "id": "10",
+            "label": "Trop marketing, vente de produit"
+          }
+        ]
+      },
+      "free-text": {
+        "enabled": true,
+        "maxLength": 200
+      },
+      "custom-scale": {
+        "enabled": false,
+        "choices": []
+      }
+    },
+    "topRatedTalks": {
+      "minimumNumberOfRatingsToBeConsidered": 10,
+      "minimumAverageScoreToBeConsidered": 3,
+      "numberOfDailyTopTalksConsidered": 10
+    }
+  },
+  "formattings": {
+    "talkFormatTitle": "with-duration",
+    "parseMarkdownOn": [
+      "speaker-bio",
+      "talk-summary"
+    ]
+  },
+  "logoUrl": "https://snowcamp.io/img/logo/snowcamp.svg",
+  "backgroundUrl": "https://www.neosoft.fr/wp-content/uploads/2023/02/alpes-snow-full-illustration-bis-1500x607.png",
+  "theming": {
+    "colors": {
+      "primaryHex": "#000000",
+      "primaryContrastHex": "#FFFFFF",
+      "secondaryHex": "#434446",
+      "secondaryContrastHex": "#FFFFFF",
+      "tertiaryHex": "#7B6AA7",
+      "tertiaryContrastHex": "#FFFFFF"
+    },
+    "headingSrcSet": null,
+    "headingCustomStyles": null,
+    "customImportedFonts": null
+  },
+  "supportedTalkLanguages": [
+    {
+      "id": "en",
+      "label": "EN",
+      "themeColor": "#A8DADC"
+    },
+    {
+      "id": "fr",
+      "label": "FR",
+      "themeColor": "#BDE0FE"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "st_1770487846070",
+      "title": "Amphi"
+    },
+    {
+      "id": "st_1770487867987",
+      "title": "Chamrousse"
+    },
+    {
+      "id": "st_1770487880050",
+      "title": "Alpages"
+    },
+    {
+      "id": "st_1770487893054",
+      "title": "Autrans"
+    },
+    {
+      "id": "st_1770909290148",
+      "title": "Hall Sponsor"
+    },
+    {
+      "id": "st_1771193487455",
+      "title": "Autrans 1"
+    },
+    {
+      "id": "st_1771193504192",
+      "title": "Autrans 2"
+    },
+    {
+      "id": "st_1771193519943",
+      "title": "Villard de Lans 1"
+    },
+    {
+      "id": "st_1771193532106",
+      "title": "Villard de Lans 2"
+    },
+    {
+      "id": "st_1771865704256",
+      "title": "Accueil"
+    }
+  ],
+  "talkTracks": [
+    {
+      "id": "st_1770431936065",
+      "title": "Architecture, Data & AI",
+      "themeColor": "#FFBC57"
+    },
+    {
+      "id": "st_1770432699719",
+      "title": "Cloud & DevOps",
+      "themeColor": "#F3827F"
+    },
+    {
+      "id": "qOt9PtFf6JUhGu1cmmpQ",
+      "title": "Hors-piste",
+      "themeColor": "#B7CDFF"
+    },
+    {
+      "id": "O2TuwPCdEJd5cTYjA7R3",
+      "title": "UX & Frontend",
+      "themeColor": "#9EDF7D"
+    },
+    {
+      "id": "1Kfz9bI9bj69XD089W4t",
+      "title": "Langage, Backend & Sécurité",
+      "themeColor": "#EFC8FE"
+    }
+  ],
+  "talkFormats": [
+    {
+      "id": "st_1770224230894",
+      "title": "Talk",
+      "duration": "PT45m",
+      "themeColor": "#3498DB"
+    },
+    {
+      "id": "st_1770224262014",
+      "title": "Schuss",
+      "duration": "PT20m",
+      "themeColor": "#3EDB33"
+    },
+    {
+      "id": "st_1770224296597",
+      "title": "Lab",
+      "duration": "PT120m",
+      "themeColor": "#FFBB00"
+    },
+    {
+      "id": "st_1770224374340",
+      "title": "Keynote",
+      "duration": "PT45m",
+      "themeColor": "#DB3355"
+    }
+  ],
+  "talks": [
+    {
+      "speakers": [
+        {
+          "photoUrl": "https://lh3.googleusercontent.com/a-/AOh14GiujvMu94mGRG-BdN6m6ERcW0ydtgeGQ2AO5cFbsw=s96-c",
+          "companyName": "Elastic",
+          "fullName": "Benjamin Dauvissat",
+          "id": "rddWSZm0nvfTBzun6R17",
+          "bio": "Curieux et passionné.\n\nDéveloppeur Java et consultant Elasticsearch.\n\nJ'essaie de transmettre ce que j'ai appris avant d'être obsolète.",
+          "social": [
+            {
+              "type": "x",
+              "url": "https://x.com/bdauvissat"
+            },
+            {
+              "type": "linkedin",
+              "url": "https://www.linkedin.com/in/%F0%9F%94%8E%F0%9F%8F%8Dbenjamin-dauvissat-07037310/?isSelfProfile=true"
+            }
+          ]
+        },
+        {
+          "photoUrl": "https://storage.googleapis.com/dadoonet-speaker/DevoxxMA-David-Speaker-zoom.JPG",
+          "companyName": "elastic",
+          "fullName": "David Pilato",
+          "id": "uXuUN8ofmr9Zlde8tpIS",
+          "bio": "David est évangéliste (devrel) chez Elastic depuis 2013. Il anime la communauté française autour d'#Elasticsearch et organise des [BBLs](https://david.pilato.fr/blog/2024-08-01-free-lunches-for-opensource-engineers/) au sein des entreprises. Egalement auteur du projet [FSCrawler](https://fscrawler.readthedocs.io/) qui permet d'indexer des documents pdf, open office, etc. dans elasticsearch en utilisant Apache Tika.\n\nSon autre passion se situe au niveau du Deejaying qu'il a commencé à ses 12 ans, pour la radio locale de son collège et assez rapidement pour des soirées locales sur La Rochelle. Il exerce toujours sous le nom de [DJ Elky](https://www.instagram.com/dj_elky/) pour des sets House, Funk & Electro Chic lors d'évènements privés et dans quelques bars & spots parisiens.",
+          "social": [
+            {
+              "type": "github",
+              "url": "https://github.com/dadoonet"
+            },
+            {
+              "type": "x",
+              "url": "https://x.com/dadoonet"
+            },
+            {
+              "type": "website",
+              "url": "https://david.pilato.fr/"
+            },
+            {
+              "type": "website",
+              "url": "https://www.instagram.com/dj_elky/"
+            }
+          ]
+        }
+      ],
+      "id": "9OsVFQ3cnIep5plRiZvq",
+      "title": "Les Bronzés cherchent une Vidéo : L'IA multimodale au secours de vos vidéos",
+      "isOverflow": false,
+      "start": "2027-01-14T09:00:00+01:00",
+      "end": "2027-01-14T09:45:00+01:00",
+      "summary": "Retrouver un moment précis dans des téraoctets d'archives vidéo, c'est littéralement chercher un flocon dans une botte de neige. Vous savez pertinemment que ce fameux \"soleil\" de Jean-Michel dans la poudreuse a été filmé... mais allez-vous vraiment visionner 12 heures de rushs GoPro en x4 pour le débusquer ? \n\nOubliez le taggage manuel laborieux et les recherches par noms de fichiers obscurs. Il est temps d'appeler les pisteurs-secouristes de la donnée ! Dans cette session, nous allons sortir des sentiers battus pour construire un véritable moteur de recherche vidéo \"Omnisearch\". L'objectif ? Retrouver la seconde exacte de votre action à partir d'une simple requête en langage naturel (ex : \"chute mémorable dans la neige au coucher du soleil\").\n\nAu programme de notre expédition technique :\n\n*   **Passer la dameuse sur vos rushs (Video Chunking) :** Avant de skier, on lisse la neige. Avant d'indexer, on découpe les vidéos ! Chronomètre vs changements de plans : découvrons comment échantillonner intelligemment pour conserver la sémantique de l'action.\n*   **La poudreuse vectorielle avec Jina Embeddings :** Comment un modèle multimodal de dernière génération (*jina-embeddings-v5-omni-small*) compresse la sémantique de vos images et de vos textes en vecteurs denses.\n*   **Tout schuss vers la bonne frame avec Elasticsearch :** Oublie que t'as aucune chance de la retrouver manuellement, fonce ! Avec la recherche des plus proches voisins (kNN), sans aucun malentendu ça va *matcher*. Nous verrons comment slalomer entre les résultats et filtrer les doublons au moment de conclure.\n\nUn niveau \"piste bleue\" en développement suffit pour suivre, pas besoin de maîtriser le planter de bâton ! Vous repartirez avec les concepts clés pour implémenter votre propre moteur de recherche vidéo... et ensuite, nous irons prendre un bon verre de vin chaud ! 🍷",
+      "tags": [
+        "BEGINNER"
+      ],
+      "assets": [],
+      "trackId": "st_1770431936065",
+      "roomId": "st_1770487846070",
+      "formatId": "st_1770224374340",
+      "langId": "fr"
+    },
+    {
+      "speakers": [
+        {
+          "photoUrl": "https://lh3.googleusercontent.com/a-/AOh14GiujvMu94mGRG-BdN6m6ERcW0ydtgeGQ2AO5cFbsw=s96-c",
+          "companyName": "Elastic",
+          "fullName": "Benjamin Dauvissat",
+          "id": "rddWSZm0nvfTBzun6R17",
+          "bio": "Curieux et passionné.\n\nDéveloppeur Java et consultant Elasticsearch.\n\nJ'essaie de transmettre ce que j'ai appris avant d'être obsolète.",
+          "social": [
+            {
+              "type": "x",
+              "url": "https://x.com/bdauvissat"
+            },
+            {
+              "type": "linkedin",
+              "url": "https://www.linkedin.com/in/%F0%9F%94%8E%F0%9F%8F%8Dbenjamin-dauvissat-07037310/?isSelfProfile=true"
+            }
+          ]
+        },
+        {
+          "photoUrl": "https://storage.googleapis.com/dadoonet-speaker/DevoxxMA-David-Speaker-zoom.JPG",
+          "companyName": "elastic",
+          "fullName": "David Pilato",
+          "id": "uXuUN8ofmr9Zlde8tpIS",
+          "bio": "David est évangéliste (devrel) chez Elastic depuis 2013. Il anime la communauté française autour d'#Elasticsearch et organise des [BBLs](https://david.pilato.fr/blog/2024-08-01-free-lunches-for-opensource-engineers/) au sein des entreprises. Egalement auteur du projet [FSCrawler](https://fscrawler.readthedocs.io/) qui permet d'indexer des documents pdf, open office, etc. dans elasticsearch en utilisant Apache Tika.\n\nSon autre passion se situe au niveau du Deejaying qu'il a commencé à ses 12 ans, pour la radio locale de son collège et assez rapidement pour des soirées locales sur La Rochelle. Il exerce toujours sous le nom de [DJ Elky](https://www.instagram.com/dj_elky/) pour des sets House, Funk & Electro Chic lors d'évènements privés et dans quelques bars & spots parisiens.",
+          "social": [
+            {
+              "type": "github",
+              "url": "https://github.com/dadoonet"
+            },
+            {
+              "type": "x",
+              "url": "https://x.com/dadoonet"
+            },
+            {
+              "type": "website",
+              "url": "https://david.pilato.fr/"
+            },
+            {
+              "type": "website",
+              "url": "https://www.instagram.com/dj_elky/"
+            }
+          ]
+        }
+      ],
+      "id": "9OsVFQ3cnIep5plRiZvq",
+      "title": "Les Bronzés cherchent une Vidéo : L'IA multimodale au secours de vos vidéos",
+      "isOverflow": true,
+      "start": "2027-01-14T09:00:00+01:00",
+      "end": "2027-01-14T09:45:00+01:00",
+      "summary": "Retrouver un moment précis dans des téraoctets d'archives vidéo, c'est littéralement chercher un flocon dans une botte de neige. Vous savez pertinemment que ce fameux \"soleil\" de Jean-Michel dans la poudreuse a été filmé... mais allez-vous vraiment visionner 12 heures de rushs GoPro en x4 pour le débusquer ? \n\nOubliez le taggage manuel laborieux et les recherches par noms de fichiers obscurs. Il est temps d'appeler les pisteurs-secouristes de la donnée ! Dans cette session, nous allons sortir des sentiers battus pour construire un véritable moteur de recherche vidéo \"Omnisearch\". L'objectif ? Retrouver la seconde exacte de votre action à partir d'une simple requête en langage naturel (ex : \"chute mémorable dans la neige au coucher du soleil\").\n\nAu programme de notre expédition technique :\n\n*   **Passer la dameuse sur vos rushs (Video Chunking) :** Avant de skier, on lisse la neige. Avant d'indexer, on découpe les vidéos ! Chronomètre vs changements de plans : découvrons comment échantillonner intelligemment pour conserver la sémantique de l'action.\n*   **La poudreuse vectorielle avec Jina Embeddings :** Comment un modèle multimodal de dernière génération (*jina-embeddings-v5-omni-small*) compresse la sémantique de vos images et de vos textes en vecteurs denses.\n*   **Tout schuss vers la bonne frame avec Elasticsearch :** Oublie que t'as aucune chance de la retrouver manuellement, fonce ! Avec la recherche des plus proches voisins (kNN), sans aucun malentendu ça va *matcher*. Nous verrons comment slalomer entre les résultats et filtrer les doublons au moment de conclure.\n\nUn niveau \"piste bleue\" en développement suffit pour suivre, pas besoin de maîtriser le planter de bâton ! Vous repartirez avec les concepts clés pour implémenter votre propre moteur de recherche vidéo... et ensuite, nous irons prendre un bon verre de vin chaud ! 🍷",
+      "tags": [
+        "BEGINNER"
+      ],
+      "assets": [],
+      "trackId": "st_1770431936065",
+      "roomId": "st_1770487867987",
+      "formatId": "st_1770224374340",
+      "langId": "fr"
+    },
+    {
+      "speakers": [
+        {
+          "photoUrl": "https://media.licdn.com/dms/image/v2/D4E03AQHMhWElYNlRQg/profile-displayphoto-crop_800_800/B4EZo5gba1JgAI-/0/1761901395345?e=1793232000&v=beta&t=0pswMgievOeVV6uNTm3s3cBYJW0jh7ig9R826m4CA9U",
+          "companyName": "Cellules Artisanes",
+          "fullName": "Clémence Piteau",
+          "id": "6SJtPPw2bCNQ2OKYw5lA",
+          "bio": "<b>UX designer - researcher indépendante</b> et passionnée par l'exploration. \nOn dit également que je suis porte parole des utilisateurices. Ma nouvelle quête est de soumettre une vision objective tout en intégrant une pensée systémique et éthique dans la conception d'un produit ou d'une organisation.",
+          "social": [
+            {
+              "type": "linkedin",
+              "url": "https://www.linkedin.com/in/clemencepiteau/?isSelfProfile=true"
+            },
+            {
+              "type": "bluesky",
+              "url": "https://bsky.app/profile/clem-topi.bsky.social"
+            }
+          ]
+        },
+        {
+          "photoUrl": "https://media.licdn.com/dms/image/v2/C4E03AQHtsbUDI9trow/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1634734169196?e=1793232000&v=beta&t=-nWCxYs8HX_MUELsq7bp8KRtZmEFKWD3Vg5i2G3xcrY",
+          "companyName": "La Coopérative des Internets",
+          "fullName": "Léopoldine Mennessier",
+          "id": "lgZUumGMveVWVXMz7C4U",
+          "bio": "Designeuse et gérante à la Coopérative des Internets, j'applique mes compétences d'UX/UI à des projets qui ont du sens pour la société. J'interviens notamment sur PeerTube qui est une alternative à Youtube développée par Framasoft.",
+          "social": [
+            {
+              "type": "linkedin",
+              "url": "https://www.linkedin.com/in/l%C3%A9opoldine-mennessier-78378998/"
+            },
+            {
+              "type": "mastodon",
+              "url": "https://mastodon.scop.coop/@lacooperativedesinternets"
+            }
+          ]
+        }
+      ],
+      "id": "fTTBivnSMBo15LAVpsDU",
+      "title": "UX, logiciels libres et démocratie : pour un numérique populaire",
+      "isOverflow": false,
+      "start": "2027-01-15T09:00:00+01:00",
+      "end": "2027-01-15T09:45:00+01:00",
+      "summary": "Le numérique répond à des besoins fondamentaux : communiquer, travailler, exercer sa citoyenneté. À l’heure où les GAFAM mettent la démocratie en péril, les logiciels libres semblent être une réponse adaptée.\n\nOr, nous pensons qu’ils méritent d’être repensés pour être réellement à la hauteur de ces enjeux.\n\nÀ travers des exemples tels que PeerTube, nous partagerons notre point de vue d’UX designeuses sur ces questions :\n- En quoi l’UX et le libre se rejoignent autour des principes de démocratie ? \n- Comment apporter davantage d’UX dans les projets libres, en prenant en compte les limites de temps et de budget qui peuvent se poser ?\n- À l’inverse, en quoi la philosophie libriste est-elle utile à l’UX ?\n\nQuel que soit notre niveau d’aisance technologique et nos compétences, construisons ensemble le numérique populaire que nous désirons !",
+      "tags": [
+        "BEGINNER"
+      ],
+      "assets": [],
+      "trackId": "O2TuwPCdEJd5cTYjA7R3",
+      "roomId": "st_1770487846070",
+      "formatId": "st_1770224374340",
+      "langId": "fr"
+    },
+    {
+      "speakers": [
+        {
+          "photoUrl": "https://media.licdn.com/dms/image/v2/D4E03AQHMhWElYNlRQg/profile-displayphoto-crop_800_800/B4EZo5gba1JgAI-/0/1761901395345?e=1793232000&v=beta&t=0pswMgievOeVV6uNTm3s3cBYJW0jh7ig9R826m4CA9U",
+          "companyName": "Cellules Artisanes",
+          "fullName": "Clémence Piteau",
+          "id": "6SJtPPw2bCNQ2OKYw5lA",
+          "bio": "<b>UX designer - researcher indépendante</b> et passionnée par l'exploration. \nOn dit également que je suis porte parole des utilisateurices. Ma nouvelle quête est de soumettre une vision objective tout en intégrant une pensée systémique et éthique dans la conception d'un produit ou d'une organisation.",
+          "social": [
+            {
+              "type": "linkedin",
+              "url": "https://www.linkedin.com/in/clemencepiteau/?isSelfProfile=true"
+            },
+            {
+              "type": "bluesky",
+              "url": "https://bsky.app/profile/clem-topi.bsky.social"
+            }
+          ]
+        },
+        {
+          "photoUrl": "https://media.licdn.com/dms/image/v2/C4E03AQHtsbUDI9trow/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1634734169196?e=1793232000&v=beta&t=-nWCxYs8HX_MUELsq7bp8KRtZmEFKWD3Vg5i2G3xcrY",
+          "companyName": "La Coopérative des Internets",
+          "fullName": "Léopoldine Mennessier",
+          "id": "lgZUumGMveVWVXMz7C4U",
+          "bio": "Designeuse et gérante à la Coopérative des Internets, j'applique mes compétences d'UX/UI à des projets qui ont du sens pour la société. J'interviens notamment sur PeerTube qui est une alternative à Youtube développée par Framasoft.",
+          "social": [
+            {
+              "type": "linkedin",
+              "url": "https://www.linkedin.com/in/l%C3%A9opoldine-mennessier-78378998/"
+            },
+            {
+              "type": "mastodon",
+              "url": "https://mastodon.scop.coop/@lacooperativedesinternets"
+            }
+          ]
+        }
+      ],
+      "id": "fTTBivnSMBo15LAVpsDU",
+      "title": "UX, logiciels libres et démocratie : pour un numérique populaire",
+      "isOverflow": true,
+      "start": "2027-01-15T09:00:00+01:00",
+      "end": "2027-01-15T09:45:00+01:00",
+      "summary": "Le numérique répond à des besoins fondamentaux : communiquer, travailler, exercer sa citoyenneté. À l’heure où les GAFAM mettent la démocratie en péril, les logiciels libres semblent être une réponse adaptée.\n\nOr, nous pensons qu’ils méritent d’être repensés pour être réellement à la hauteur de ces enjeux.\n\nÀ travers des exemples tels que PeerTube, nous partagerons notre point de vue d’UX designeuses sur ces questions :\n- En quoi l’UX et le libre se rejoignent autour des principes de démocratie ? \n- Comment apporter davantage d’UX dans les projets libres, en prenant en compte les limites de temps et de budget qui peuvent se poser ?\n- À l’inverse, en quoi la philosophie libriste est-elle utile à l’UX ?\n\nQuel que soit notre niveau d’aisance technologique et nos compétences, construisons ensemble le numérique populaire que nous désirons !",
+      "tags": [
+        "BEGINNER"
+      ],
+      "assets": [],
+      "trackId": "O2TuwPCdEJd5cTYjA7R3",
+      "roomId": "st_1770487867987",
+      "formatId": "st_1770224374340",
+      "langId": "fr"
+    }
+  ],
+  "breaks": []
+}

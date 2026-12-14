@@ -33,16 +33,18 @@ export type Talk = {
     id: string,
     title: string,
     track: Track,
-    room: Room,
+    room: Room|null,
     isOverflow: boolean
 }
 export type DetailedTalk = Talk & {
-    start: ISODatetime,
-    end: ISODatetime,
     summary: string,
     description: string,
     tags: string[],
-    assets: TalkAsset[]
+    assets: TalkAsset[],
+    allocation: {
+      start: ISODatetime,
+      end: ISODatetime,
+    }|null
 }
 
 export type TalkAsset = {

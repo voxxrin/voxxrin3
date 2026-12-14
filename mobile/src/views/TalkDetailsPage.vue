@@ -32,7 +32,7 @@
       </ion-header>
 
       <talk-details-header :conf-descriptor="confDescriptor" :talk="detailedTalkRef">
-        <room-capacity-indicator :spaced-event-id="spacedEventIdRef" :talk="detailedTalkRef" :room-stats="firestoreRoomStatsRef" :bottom-rounded="true" :show-unknown-capacity="false" />
+        <room-capacity-indicator v-if="!!firestoreRoomStatsRef && detailedTalkRef.room?.id" :spaced-event-id="spacedEventIdRef" :talkId="detailedTalkRef.id" :room-id="detailedTalkRef.room.id" :room-stats="firestoreRoomStatsRef" :bottom-rounded="true" :show-unknown-capacity="false" />
       </talk-details-header>
 
       <div class="talkDetails-tags" v-if="detailedTalkRef?.tags.length">
@@ -65,7 +65,8 @@
           {{ LL.Speakers() }}
         </vox-divider>
         <ion-list class="talkDetails-speakers-list">
-          <ion-item v-for="(speaker, index) in detailedTalkRef?.speakers" :key="speaker.id.value">
+          <ion-item v-for="(speaker, index) in detailedTalkRef?.speakers" :key="speaker.id.value"
+                    button :detail="false" @click="openSpeakerDetails(speaker)">
             <speaker-thumbnail size="64px" :is-highlighted="false" :speaker="speaker" />
             <div class="speakerInfo">
               <div class="speakerInfo-name">
@@ -82,6 +83,18 @@
           </ion-item>
         </ion-list>
       </div>
+    </ion-content>
+    <!-- Fallback when talk details are not (yet) available: always keep a way to leave the page -->
+    <ion-content v-else>
+      <ion-header class="stickyHeader">
+        <ion-toolbar>
+          <ion-button class="stickyHeader-close" shape="round" slot="start" size="small" fill="outline" @click="closeAndNavigateBack()"
+              :aria-label="LL.Close_talk_details()" data-testid="close-talk-details">
+            <ion-icon src="/assets/icons/solid/close.svg"></ion-icon>
+          </ion-button>
+          <ion-title class="stickyHeader-title" slot="start" >{{ LL.Talk_details() }}</ion-title>
+        </ion-toolbar>
+      </ion-header>
     </ion-content>
   </ion-page>
 </template>
@@ -113,6 +126,11 @@ const LOGGER = Logger.named("TalkDetailsPage");
 const ionRouter = useIonRouter();
 function closeAndNavigateBack() {
     goBackOrNavigateTo(ionRouter, `${getResolvedEventRootPathFromSpacedEventIdRef(spacedEventIdRef)}/schedule`, 0 /* talk details page is always opened through popups */)
+}
+
+function openSpeakerDetails(speaker: { id: { value: string } }) {
+    // Talk details page is not a tabbed page: a plain ionic navigation is enough here
+    ionRouter.navigate(`${getResolvedEventRootPathFromSpacedEventIdRef(spacedEventIdRef)}/speakers/${speaker.id.value}/details`, 'forward', 'push');
 }
 
 const spacedEventIdRef = useCurrentSpaceEventIdRef();
@@ -166,7 +184,7 @@ const theme = computed(() => {
     }
 });
 
-const {firestoreRoomStatsRef } = useRoomStats(spacedEventIdRef, toRef(() => detailedTalkRef.value?.room.id))
+const {firestoreRoomStatsRef } = useRoomStats(spacedEventIdRef, toRef(() => detailedTalkRef.value?.room?.id))
 
 </script>
 

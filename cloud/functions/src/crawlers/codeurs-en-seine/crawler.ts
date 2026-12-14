@@ -1,5 +1,5 @@
 import {z} from "zod";
-import {FullEvent} from "../../models/Event";
+import {detailedTalksToSpeakersLineup, FullEvent} from "../../models/Event";
 import {
     Break, BreakTimeSlot, DailySchedule,
     DetailedTalk, ScheduleTimeSlot, SocialLink, Speaker, Talk, TalksTimeSlot
@@ -169,7 +169,6 @@ export const CODEURS_EN_SEINE_CRAWLER: CrawlerKind<typeof CODEURS_EN_SEINE_PARSE
 
                       const talkDetails: DetailedTalk = {
                             id: talkId,
-                            start, end,
                             speakers,
                             summary: mdxFile.content,
                             description: mdxFile.content,
@@ -179,8 +178,9 @@ export const CODEURS_EN_SEINE_CRAWLER: CrawlerKind<typeof CODEURS_EN_SEINE_PARSE
                             language: FR_LANG.id,
                             room, format,
                             isOverflow: false,
-                            assets: []
-                        }
+                            assets: [],
+                            allocation: { start, end, }
+                      }
 
                         return { type: 'talks', start, end, talkDetails } as const;
                     }).with([{ kind: "pause" }], ([breakMetadata]) => {
@@ -272,6 +272,7 @@ export const CODEURS_EN_SEINE_CRAWLER: CrawlerKind<typeof CODEURS_EN_SEINE_PARSE
             logoUrl: descriptor.logoUrl,
             timezone: descriptor.timezone,
             peopleDescription: descriptor.peopleDescription || "",
+            buyTicketsUrl: descriptor.buyTicketsUrl || null,
             backgroundUrl: descriptor.backgroundUrl,
             theming: descriptor.theming,
             rooms: descriptor.rooms,
@@ -288,7 +289,7 @@ export const CODEURS_EN_SEINE_CRAWLER: CrawlerKind<typeof CODEURS_EN_SEINE_PARSE
 
         const fullEvent: FullEvent = {
             id: eventId,
-            info: {
+            listableEventInfo: {
                 id: eventId,
                 title: confDescriptor.title,
                 days: confDescriptor.days,
@@ -299,11 +300,13 @@ export const CODEURS_EN_SEINE_CRAWLER: CrawlerKind<typeof CODEURS_EN_SEINE_PARSE
                 logoUrl: confDescriptor.logoUrl,
                 timezone: confDescriptor.timezone,
                 peopleDescription: confDescriptor.peopleDescription,
+                buyTicketsUrl: confDescriptor.buyTicketsUrl || null,
                 backgroundUrl: confDescriptor.backgroundUrl
             },
             conferenceDescriptor: confDescriptor,
             daySchedules: dailySchedules,
             talks: detailedTalks,
+            lineupSpeakers: detailedTalksToSpeakersLineup(detailedTalks),
         };
 
         return fullEvent;

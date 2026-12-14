@@ -8,6 +8,13 @@ mise trust -q && mise install -q
 for f in mobile/.env.dev.local cloud/functions/.env.local cloud/.firebaserc; do
   cp "$ADE_SOURCE_ROOT_PATH/$f" "$f"
 done
+
+if [ -d "$ADE_SOURCE_ROOT_PATH/cloud/functions/data" ]; then
+  rm -rf cloud/functions/data
+  cp -R "$ADE_SOURCE_ROOT_PATH/cloud/functions/data" cloud/functions/data
+fi
+
+npm run bootstrap
 '''
 run_mode = "concurrent"
 
